@@ -11,7 +11,7 @@ import '../globals.css'
 export const metadata = buildMetadata('ja')
 
 export const viewport: Viewport = {
-  themeColor: '#FEF6DC',
+  themeColor: '#FFF6D9',
 }
 
 const jsonLd = buildJsonLd('ja')

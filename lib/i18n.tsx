@@ -8,13 +8,15 @@ export type Lang = 'ja' | 'en'
 const dict = {
   // page.tsx — header
   appTitle: { ja: '小エビの間違いサラダ', en: 'Machigai Salad' },
+  appTitleA: { ja: '小エビの', en: 'Machigai' },
+  appTitleB: { ja: '間違いサラダ', en: 'Salad' },
+  qrAlt: { ja: 'QRコード', en: 'QR code' },
   appSubtitle: { ja: '間違いさがし おたすけツール', en: 'Your spot-the-difference helper!' },
   howToUse: { ja: '使い方', en: 'How to use' },
   howToUseUrl: {
     ja: 'https://llll-ll.com/ja/posts/machigai-salad/',
     en: 'https://llll-ll.com/posts/machigai-salad/',
   },
-  bannerAlt: { ja: '小エビの間違いサラダ バナー', en: 'Machigai Salad banner' },
 
   // page.tsx — footer
   amazonSupport: { ja: 'Amazon で応援する', en: 'Support on Amazon' },

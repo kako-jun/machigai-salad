@@ -2,40 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Machigai Salad — Kids Pop design (2026-11 redesign)
+  方針: フラットで明快 / 大きく丸く太く / サラダ色 (トマト・レタス・レモン・そら)
+  やめたもの: 生成AI風の「何層もグラデーション+内側ベベル+紙テクスチャ」、
+              大人向けレストランメニュー風の茶色・金色・小さな文字。
+  変数名は従来のまま意味だけ差し替えてあるので、全コンポーネントが一括で追随する。
+*/
 :root {
-  --background: #fff8e7;
-  --foreground: #3c2415;
-  --surface: #fffdf4;
-  --surface-hover: #fff3cc;
-  --border: #d4a85a;
-  --border-light: #e8c87a;
-  --muted: #7a5c2e;
-  --accent: #cc6b3c;
-  --accent-hover: #b85a2e;
-  --accent-light: #fdebd8;
-  --golden: #f5c518;
-  --golden-dark: #d4a010;
-  --olive: #6b7f3e;
-  --espresso: #3c2415;
-  --cream: #fff8e7;
-  --parchment: #f5e6c8;
-  --success: #6b7f3e;
-  --error: #8b3e1a;
-  --error-bg: #fff0ec;
-  --error-bg-dark: #ffe4dc;
-  --error-border: #d4885a;
-  --espresso-light: #5c3d1e;
-  --left-color: #6b7f3e;
-  --right-color: #b05228;
+  --background: #fff6d9;
+  --foreground: #33302b;
+  --surface: #ffffff;
+  --surface-hover: #fff3bf;
+  --border: #ffd43b;
+  --border-light: #ffe9a8;
+  --muted: #6f6355;
+  --accent: #ff5d47;
+  --accent-hover: #f04e39;
+  --golden: #ffc91f;
+  --golden-dark: #b35c00;
+  --olive: #278539;
+  --espresso: #33302b;
+  --parchment: #ffffff;
+  --success: #278539;
+  --error: #c92a1e;
+  --error-bg: #fff5f5;
+  --error-border: #ffa8a8;
+  --espresso-light: #33302b;
+  --left-color: #278539;
+  --right-color: #d93a2b;
+  --sky: #4dabf7;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background-color: var(--background);
+  /* サラダの具みたいな、カラフルな水玉。写真の邪魔をしない薄さで全面に敷く。
+     色ごとにタイルの大きさと起点をずらしてある: 1枚タイルの繰り返しだと
+     同じ色が横一列に並び、固まりと空白の帯ができるため。周期が色ごとに
+     違うと、並びも偏りも目立たなくなる */
   background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(245, 197, 24, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 90%, rgba(204, 107, 60, 0.06) 0%, transparent 50%);
+    radial-gradient(circle at 24px 30px, rgba(255, 93, 71, 0.16) 7px, transparent 8px),
+    radial-gradient(circle at 84px 96px, rgba(39, 133, 57, 0.16) 8px, transparent 9px),
+    radial-gradient(circle at 150px 36px, rgba(255, 201, 31, 0.22) 6px, transparent 7px),
+    radial-gradient(circle at 196px 110px, rgba(77, 171, 247, 0.15) 7px, transparent 8px);
+  background-size:
+    340px 300px,
+    260px 380px,
+    420px 260px,
+    300px 440px;
+  background-position:
+    0 0,
+    40px 90px,
+    120px 30px,
+    70px 160px;
   font-family:
+    'Hiragino Maru Gothic ProN',
+    'Hiragino Maru Gothic Pro',
+    'M PLUS Rounded 1c',
     'Hiragino Kaku Gothic ProN',
     'Hiragino Sans',
     -apple-system,
@@ -48,179 +72,130 @@ body {
   min-height: 100vh;
 }
 
-/* Linen/paper texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
-  opacity: 0.6;
-}
-
-/* Skeuomorphic card — looks like a laminated restaurant menu card */
+/* 白いステッカー風カード — ベベルもグラデーションもなし、太い黄色のふち+まるみだけ */
 .menu-card {
-  background: linear-gradient(145deg, #fffdf4 0%, #fff8e7 40%, #fdf3d8 100%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -1px 0 rgba(180, 130, 60, 0.2) inset,
-    0 2px 6px rgba(60, 36, 21, 0.08),
-    0 8px 24px rgba(60, 36, 21, 0.06);
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 rgba(240, 140, 0, 0.18);
 }
 
-/* Terracotta action button — like a restaurant bell / call button */
+/* いちばん大事なボタン — 白文字が WCAG AA (4.5:1) を満たす濃さのトマト。
+   明るいトマト #ff5d47 に白文字は 3.04:1 で不合格なので、文字を載せる面は
+   #d93a2b (4.57:1) を使う。明るい方はアイコン等の装飾専用に残す */
 .btn-action {
-  background: linear-gradient(180deg, #e07040 0%, #cc6b3c 50%, #b05228 100%);
-  border: 1px solid #8b3e1a;
-  border-radius: 12px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.35) inset,
-    0 -1px 0 rgba(80, 28, 8, 0.4) inset,
-    0 3px 8px rgba(60, 36, 21, 0.3),
-    0 1px 2px rgba(60, 36, 21, 0.2);
+  background: #d93a2b;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #a61e14;
   color: #fff;
-  font-weight: 700;
-  text-shadow: 0 -1px 0 rgba(80, 28, 8, 0.4);
-  transition: all 0.12s ease;
+  font-weight: 800;
+  min-height: 48px;
+  white-space: nowrap;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    background 0.08s ease;
 }
 
 .btn-action:hover {
-  background: linear-gradient(180deg, #e88050 0%, #d4744a 50%, #ba5a30 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.4) inset,
-    0 -1px 0 rgba(80, 28, 8, 0.4) inset,
-    0 4px 12px rgba(60, 36, 21, 0.35);
+  background: #c92a1e;
 }
 
 .btn-action:active {
-  background: linear-gradient(180deg, #b05228 0%, #cc6b3c 60%, #e07040 100%);
-  box-shadow:
-    0 -1px 0 rgba(255, 255, 255, 0.2) inset,
-    0 1px 0 rgba(80, 28, 8, 0.4) inset,
-    0 1px 3px rgba(60, 36, 21, 0.25);
-  transform: translateY(1px);
+  box-shadow: 0 1px 0 #a61e14;
+  transform: translateY(4px);
 }
 
-/* Muted ghost button — secondary actions */
+/* 2番目のボタン — 白ベタ+黄色のふち、同じく沈む */
 .btn-ghost {
-  background: linear-gradient(180deg, #fffdf4 0%, #f5e6c8 100%);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -1px 0 rgba(180, 130, 60, 0.15) inset,
-    0 2px 4px rgba(60, 36, 21, 0.1);
-  color: var(--muted);
-  font-weight: 500;
-  transition: all 0.12s ease;
+  background: #fff;
+  border: 3px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(240, 140, 0, 0.35);
+  color: var(--foreground);
+  font-weight: 700;
+  min-height: 48px;
+  white-space: nowrap;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
 }
 
 .btn-ghost:hover {
-  background: linear-gradient(180deg, #fff8e7 0%, #edd98a 100%);
-  color: var(--espresso);
+  background: var(--surface-hover);
 }
 
 .btn-ghost:active {
-  background: linear-gradient(180deg, #f5e6c8 0%, #fffdf4 100%);
-  box-shadow:
-    0 -1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 1px 0 rgba(180, 130, 60, 0.15) inset,
-    0 1px 2px rgba(60, 36, 21, 0.08);
-  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(240, 140, 0, 0.35);
+  transform: translateY(3px);
 }
 
-/* Camera shutter button — feels like pressing a real shutter */
+/* カメラボタン — レモン色の大きな丸み。子供が迷わず押せる大きさが正義 */
 .btn-shutter {
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, transparent 55%),
-    linear-gradient(160deg, #f8f0dc 0%, #edd98a 30%, #d4a810 70%, #b8890a 100%);
-  border: 2px solid #8b6b20;
-  border-radius: 24px;
-  box-shadow:
-    0 2px 0 rgba(255, 255, 255, 0.6) inset,
-    0 -2px 0 rgba(80, 50, 0, 0.35) inset,
-    0 6px 16px rgba(60, 36, 21, 0.3),
-    0 2px 4px rgba(60, 36, 21, 0.2),
-    0 0 0 4px rgba(245, 197, 24, 0.15);
-  transition: all 0.12s ease;
+  background: var(--golden);
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 7px 0 #e8a90c;
+  white-space: nowrap;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
 }
 
 .btn-shutter:hover {
-  box-shadow:
-    0 2px 0 rgba(255, 255, 255, 0.7) inset,
-    0 -2px 0 rgba(80, 50, 0, 0.35) inset,
-    0 8px 20px rgba(60, 36, 21, 0.35),
-    0 2px 4px rgba(60, 36, 21, 0.2),
-    0 0 0 6px rgba(245, 197, 24, 0.2);
+  background: #ffd43b;
 }
 
 .btn-shutter:active {
-  background:
-    radial-gradient(circle at 35% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 55%),
-    linear-gradient(160deg, #b8890a 0%, #d4a810 30%, #edd98a 70%, #f8f0dc 100%);
-  box-shadow:
-    0 -2px 0 rgba(255, 255, 255, 0.4) inset,
-    0 2px 0 rgba(80, 50, 0, 0.4) inset,
-    0 2px 6px rgba(60, 36, 21, 0.2),
-    0 0 0 3px rgba(245, 197, 24, 0.1);
-  transform: translateY(2px);
+  box-shadow: 0 2px 0 #e8a90c;
+  transform: translateY(5px);
 }
 
 .btn-shutter:disabled {
-  opacity: 0.45;
+  opacity: 0.55;
   cursor: not-allowed;
   transform: none;
 }
 
-/* Step indicator badge — like menu item numbers */
+/* 小さな補助ボタン — パネル内の「もどる」「やりなおし」など同じ用途の
+   小ボタンは全部この1クラスに統一する (用途ごとに styles を作らない) */
+.btn-pill {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(240, 140, 0, 0.35);
+  color: var(--foreground);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.btn-pill:active {
+  box-shadow: 0 0 0 rgba(240, 140, 0, 0);
+  transform: translateY(2px);
+}
+
+.btn-pill:disabled {
+  opacity: 0.35;
+}
+
+/* ステップ番号 — ベタ塗りの丸。進んだらレタス色、いまはトマト色 */
 .step-badge-active {
-  background: linear-gradient(160deg, #e07040, #b05228);
-  border: 1px solid #8b3e1a;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.3) inset,
-    0 2px 4px rgba(60, 36, 21, 0.25);
+  background: #d93a2b;
+  box-shadow: 0 3px 0 #a61e14;
 }
 
 .step-badge-done {
-  background: linear-gradient(160deg, #8b9f52, #5a6b30);
-  border: 1px solid #3e4e20;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.25) inset,
-    0 2px 4px rgba(40, 60, 20, 0.2);
+  background: var(--olive);
+  box-shadow: 0 3px 0 #1e6330;
 }
 
 .step-badge-idle {
-  background: linear-gradient(160deg, #e8c87a, #c8a040);
-  border: 1px solid #a07830;
-  color: rgba(60, 36, 21, 0.5);
-}
-
-/* Decorative border stripe for menu-style headers */
-.menu-stripe {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--golden) 0px,
-    var(--golden) 4px,
-    transparent 4px,
-    transparent 8px
-  );
-  height: 3px;
-  border-radius: 2px;
-}
-
-.menu-stripe-olive {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--olive) 0px,
-    var(--olive) 4px,
-    transparent 4px,
-    transparent 8px
-  );
-  height: 3px;
-  border-radius: 2px;
+  background: #e9e2d0;
+  color: #6f6355;
 }
 
 @layer utilities {
@@ -229,14 +204,14 @@ body::before {
   }
 }
 
-@keyframes fade-in {
+@keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -249,12 +224,26 @@ body::before {
   }
 }
 
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .animate-fade-in {
-  animation: fade-in 0.35s ease-out;
+  animation: pop-in 0.3s ease-out;
 }
 
 .animate-spin-smooth {
   animation: spin-smooth 0.8s linear infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 1.6s ease-in-out infinite;
 }
 
 /* Landscape-aware image panel margin */
@@ -270,14 +259,16 @@ body::before {
 /* Focus ring for keyboard navigation */
 .btn-action:focus-visible,
 .btn-ghost:focus-visible,
-.btn-shutter:focus-visible {
-  outline: 2px solid var(--golden);
-  outline-offset: 2px;
+.btn-shutter:focus-visible,
+.btn-pill:focus-visible {
+  outline: 4px solid #1971c2;
+  outline-offset: 3px;
 }
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-bounce-soft {
     animation: none;
   }
   .animate-spin-smooth {
@@ -285,7 +276,8 @@ body::before {
   }
   .btn-action,
   .btn-ghost,
-  .btn-shutter {
+  .btn-shutter,
+  .btn-pill {
     transition: none;
   }
 }

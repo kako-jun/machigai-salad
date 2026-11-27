@@ -1,271 +1,151 @@
 # DESIGN.md
 
-Machigai Salad — Design System
-
-## 1. Visual Theme & Atmosphere
-
-Warm, skeuomorphic aesthetic inspired by vintage Japanese restaurant menus and laminated print materials. The entire UI evokes a tactile, handcrafted feel with beveled buttons, layered shadows, and earth-tone colors. Child-friendly and approachable — designed for kids at a family restaurant to use without hesitation.
-
-Inspirations: 1970s-80s Japanese print shop materials, laminated diner menus, shrimp tempura packaging.
-
-## 2. Color Palette & Roles
-
-All colors are defined as CSS custom properties in `globals.css`.
-
-| Variable           | Value     | Usage                                      |
-| ------------------ | --------- | ------------------------------------------ |
-| `--background`     | `#fff8e7` | Page background, warm cream/parchment base |
-| `--foreground`     | `#3c2415` | Primary body text (deep espresso)          |
-| `--surface`        | `#fffdf4` | Card backgrounds, bright off-white         |
-| `--surface-hover`  | `#fff3cc` | Hover state for surfaces                   |
-| `--border`         | `#d4a85a` | Standard borders, golden brown             |
-| `--border-light`   | `#e8c87a` | Lighter borders                            |
-| `--muted`          | `#7a5c2e` | Secondary text, dark brown                 |
-| `--accent`         | `#cc6b3c` | Primary CTA, terracotta/burnt orange       |
-| `--accent-hover`   | `#b85a2e` | CTA hover state                            |
-| `--accent-light`   | `#fdebd8` | Light accent background                    |
-| `--golden`         | `#f5c518` | Decorative stripes, focus rings, UI accent |
-| `--golden-dark`    | `#d4a010` | Muted gold variant                         |
-| `--olive`          | `#6b7f3e` | Success states, completed step badges      |
-| `--espresso`       | `#3c2415` | Same as foreground                         |
-| `--espresso-light` | `#5c3d1e` | Lighter brown for headings                 |
-| `--parchment`      | `#f5e6c8` | Modal/panel backgrounds, warm beige        |
-| `--error`          | `#8b3e1a` | Error text, deep rust red                  |
-| `--error-bg`       | `#fff0ec` | Error toast background                     |
-| `--error-border`   | `#d4885a` | Error border                               |
-
-Semantic image comparison colors: left = `#6b7f3e` (olive), right = `#b05228` (terracotta).
-
-## 3. Typography Rules
-
-### Font Family
-
-| Context | Family                                                                                                    |
-| ------- | --------------------------------------------------------------------------------------------------------- |
-| Default | `"Hiragino Kaku Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` |
-
-Japanese-first font stack. No secondary or monospace fonts used.
-
-### Type Scale
-
-| Element          | Size     | Weight | Notes                   |
-| ---------------- | -------- | ------ | ----------------------- |
-| Page title (h1)  | 1.25rem  | 800    | Letter-spacing 0.08em   |
-| Subtitle         | 0.75rem  | 400    | Muted text              |
-| Button (primary) | 0.875rem | 700    | CTA, action buttons     |
-| Button (ghost)   | 0.75rem  | 500    | Secondary actions       |
-| Modal header     | 0.875rem | 700    |                         |
-| List items       | 0.875rem | 500    |                         |
-| Help text        | 0.75rem  | 400    |                         |
-| Small UI         | 10px     | 400    | Visitor counter, badges |
-| Body default     | 1rem     | 400    | Line height 1.5         |
-
-Font smoothing: `-webkit-font-smoothing: antialiased`.
-
-## 4. Component Stylings
-
-### Buttons — btn-action (Primary CTA)
-
-- Background: 3-layer gradient (180deg) `#e07040` → `#cc6b3c` → `#b05228`
-- Border: `1px solid #8b3e1a`
-- Border radius: `12px`
-- Color: `#fff`
-- Font weight: 700
-- Text shadow: `0 -1px 0 rgba(80,28,8,0.4)`
-- Box shadow: inset top highlight + inset bottom shadow + 2 drop shadows
-- Transition: `all 0.12s ease`
-- Active: gradient inverts, `translateY(1px)`
-
-### Buttons — btn-ghost (Secondary)
-
-- Background: gradient `#fffdf4` → `#f5e6c8`
-- Border: `1px solid var(--border)`
-- Border radius: `12px`
-- Color: `var(--muted)`
-- Font weight: 500
-- Active: gradient inverts, `translateY(1px)`
-
-### Buttons — btn-shutter (Camera Capture)
-
-- Background: radial shine + linear gradient `#f8f0dc` → `#edd98a` → `#d4a810` → `#b8890a`
-- Border: `2px solid #8b6b20`
-- Border radius: `24px` (pill shape)
-- Box shadow: 5-layer including `0 0 0 4px rgba(245,197,24,0.15)` golden halo
-- Active: `translateY(2px)`
-
-### Menu Card
-
-- Background: gradient (145deg) `#fffdf4` → `#fff8e7` → `#fdf3d8`
-- Border: `1px solid var(--border)`
-- Border radius: `16px`
-- Box shadow: inset bevels + double drop shadows (laminated effect)
-- Padding: `px-5 py-4`
-
-### Menu Stripe (Decorative)
-
-- Repeating linear gradient: `4px solid var(--golden)` + `4px transparent`
-- Height: `3px`, border radius: `2px`
-- Olive variant uses `var(--olive)`
-
-### Step Badges
-
-- Active: gradient `#e07040` → `#b05228` (terracotta)
-- Done: gradient `#8b9f52` → `#5a6b30` (olive)
-- Idle: gradient `#e8c87a` → `#c8a040` (golden, muted text)
-
-### Modals
-
-- Background: `var(--parchment)`
-- Border radius: `16px`
-- Box shadow: `0 8px 32px rgba(60,36,21,0.2)`
-- Inset / centering: the overlay is `fixed inset-0 flex justify-center overflow-y-auto p-4`; the panel is `w-full max-w-sm`/`max-w-xs my-auto` with **no `mx-*`**
-  - Horizontal: spacing comes from the overlay's `p-4`, never `mx-*` on the panel — `w-full` + `mx-*` overflows the viewport by the margin on screens narrower than the panel's max-width, causing right-shift + horizontal scroll (see #39)
-  - Vertical: `overflow-y-auto` on the overlay + `my-auto` on the panel keeps the panel centered when it fits and lets it scroll (without top-clipping) when taller than the viewport — needed because most panels have no `max-h` and would otherwise clip their footer on short/landscape screens
-- Max height: only SavesPopup caps at `70vh` with an inner `overflow-y-auto` list; the image/preview panels have no `max-h` and rely on the overlay scroll above
-
-### Toast Notifications
-
-- Border radius: `12px`
-- Animation: `fade-in 0.35s ease-out` (slide up from 6px)
-- Z-index: `9999`
-- Auto-dismiss: 5 seconds
-
-## 5. Layout Principles
-
-### Container
-
-- Max width: `32rem` (max-w-lg) — mobile-first
-- Padding: `px-4` (1rem) on page, `px-5` on cards
-- Centered: `mx-auto`
-
-### Spacing Scale
-
-| Token        | Value           |
-| ------------ | --------------- |
-| Tight gap    | `gap-1.5` (6px) |
-| Button gap   | `gap-2` (8px)   |
-| Section gap  | `gap-3` (12px)  |
-| Major gap    | `gap-4` (16px)  |
-| Page padding | `py-6` (24px)   |
-
-### Layout
-
-- Flex column, centered (`flex-col items-center`)
-- No grid usage — single column throughout
-- Landscape mode reduces `--panel-margin` from 280px to 120px
-
-## 6. Depth & Elevation
-
-### Z-Index Hierarchy
-
-| Layer   | Z-Index | Element              |
-| ------- | ------- | -------------------- |
-| Texture | 0       | body::before overlay |
-| Content | 10      | Main page content    |
-| Modals  | 50      | Popups, overlays     |
-| Toasts  | 9999    | Floating alerts      |
-
-### Shadows
-
-All shadows use `rgba(60,36,21,...)` (warm brown) — never neutral gray.
-
-- Cards: subtle double layer (0.08 + 0.06 opacity)
-- Buttons: medium (0.25 + 0.15 opacity) with inset bevels
-- Modals: deep (0.2 opacity, 32px blur)
-- Shutter button: golden glow ring `0 0 0 4px rgba(245,197,24,0.15)`
-
-### Border Radius
-
-| Component            | Radius |
-| -------------------- | ------ |
-| Menu card            | 16px   |
-| Action/ghost buttons | 12px   |
-| Shutter button       | 24px   |
-| Share icons          | 10px   |
-| Thumbnails           | 4px    |
-| Stripe decorations   | 2px    |
-
-## 7. Do's and Don'ts
-
-### Do
-
-- Use CSS variables for all colors. Warm earth tones only
-- Include inset bevel shadows on all buttons for laminated depth
-- Keep transitions at 0.12s for snappy feedback
-- Use `translateY` on active state for press effect
-- Apply golden focus ring (`2px solid var(--golden)`, offset 2px) on all interactive elements
-- Respect `prefers-reduced-motion` — disable transitions, slow spinners to 2s
-- Use `text-balance` on multi-line headings
-- Stack buttons vertically on mobile
-
-### Don't
-
-- Use saturated neon colors, pure reds, or blues outside the palette
-- Flatten button shadows — beveled insets are core to the aesthetic
-- Exceed 0.12s transition duration on buttons
-- Use sharp 0px border radius on any component
-- Set body text below 14px
-- Exceed `max-height: 70vh` on modals
-- Override the Japanese-first font stack at component level
-
-### Transitions
-
-| Context         | Duration | Timing   |
-| --------------- | -------- | -------- |
-| Buttons         | 0.12s    | ease     |
-| Toast entrance  | 0.35s    | ease-out |
-| Loading spinner | 0.8s     | linear   |
-
-## 8. Responsive Behavior
-
-### Breakpoints
-
-Mobile-first design. The 32rem container means layout is effectively single-column at all widths.
-
-| Adjustment     | Trigger                  | Change                         |
-| -------------- | ------------------------ | ------------------------------ |
-| Panel margin   | `orientation: landscape` | `--panel-margin` 280px → 120px |
-| Canvas scaling | `devicePixelRatio`       | Crisp rendering on HiDPI       |
-| Touch behavior | All interactive elements | `touch-none` on overlays       |
-
-### Touch Targets
-
-- Minimum: 44px tap target on all buttons
-- `-webkit-tap-highlight-color: transparent` on body
-
-## 9. Agent Prompt Guide
-
-### CSS Variable Quick Reference
-
-```
---background:     #fff8e7   (cream)
---foreground:     #3c2415   (espresso)
---surface:        #fffdf4   (bright off-white)
---border:         #d4a85a   (golden brown)
---muted:          #7a5c2e   (dark brown secondary text)
---accent:         #cc6b3c   (terracotta CTA)
---accent-hover:   #b85a2e   (darker terracotta)
---golden:         #f5c518   (bright gold)
---olive:          #6b7f3e   (sage green success)
---parchment:      #f5e6c8   (warm beige panels)
---error:          #8b3e1a   (deep rust)
-```
-
-### When generating UI for this project
-
-- Warm earth tones only. The palette is cream, gold, terracotta, olive — no blues, no grays
-- Light theme only. No dark mode
-- Skeuomorphic buttons with layered shadows and inset bevels. Flat design is wrong here
-- Container max is 32rem. This is a mobile-first app
-- All shadows use warm brown `rgba(60,36,21,...)`, never neutral gray
-- Japanese-first font stack — do not import Google Fonts or add custom fonts
-- Focus rings are golden (`#f5c518`), not browser default blue
-- Border radius is generous: 12-16px for cards/buttons, 24px for shutter pill
-
-### Color Emotion Reference
-
-- **Cream (#fff8e7):** Warmth, nostalgia, paper texture
-- **Terracotta (#cc6b3c):** Energy, action, appetite (restaurant association)
-- **Gold (#f5c518):** Joy, celebration, premium feel
-- **Olive (#6b7f3e):** Completion, correctness, natural calm
-- **Espresso (#3c2415):** Grounding, readability, warmth
+Machigai Salad — Design System (Kids Pop, 2026-11 redesign)
+
+## 1. Visual Theme
+
+Flat, bright and chunky — designed so a child can read the screen at a glance.
+Salad colours on warm cream: tomato red, lettuce green, lemon yellow, sky blue.
+No skeuomorphism, no layered gradients, no bevels, no paper texture.
+
+The previous theme (vintage restaurant menu: cream/brown/gold, multi-layer
+gradients and inset bevels, a Renaissance-parody banner, small text) was
+retired because it read as generic AI-generated styling and as grown-up,
+not kid-facing.
+
+## 2. Hard Rules
+
+- **Design only.** Layout, element order, sizes of tap targets, handlers and
+  interaction flow are not changed by a redesign. If a visual change would
+  move, resize or reorder an operable element, it is out of scope.
+- **No emoji anywhere in the UI.** Mascots and icons are inline SVG
+  (see `SaladBowlMascot` in `components/HomePage.tsx`, `components/icons.tsx`).
+  Typographic symbols that are part of copy (e.g. `›`, `·`) are text, not emoji.
+- **Flat colours only.** No `linear-gradient` / `radial-gradient` in
+  components. The one decorative pattern is the polka-dot background in
+  `globals.css` (flat dots, very low opacity).
+- **Chunky press feedback instead of bevels:** buttons are solid colour with
+  a solid offset shadow underneath (`0 5px 0 <darker shade>`); on `:active`
+  the shadow shrinks and the button translates down by the same amount.
+- Light theme only. Container stays `max-w-lg`, mobile-first.
+
+## 3. Colour Palette (CSS variables in `app/globals.css`)
+
+Variable names are the legacy ones; their values were redefined so every
+component follows without code changes.
+
+| Variable           | Value     | Usage                               |
+| ------------------ | --------- | ----------------------------------- |
+| `--background`     | `#fff6d9` | Page background (warm cream)        |
+| `--foreground`     | `#33302b` | Primary text (soft near-black)      |
+| `--surface`        | `#ffffff` | Cards, modals, panels               |
+| `--surface-hover`  | `#fff3bf` | Pale lemon tint (chips, tips)       |
+| `--border`         | `#ffd43b` | Card/modal borders (3px)            |
+| `--border-light`   | `#ffe9a8` | Lighter borders, dividers           |
+| `--muted`          | `#6f6355` | Secondary text (5.4:1 on cream)     |
+| `--accent`         | `#ff5d47` | Tomato, decoration/icons only       |
+| `--accent-hover`   | `#f04e39` | CTA hover                           |
+| `--accent-light`   | `#ffe8e2` | Light tomato tint                   |
+| `--golden`         | `#ffc91f` | Lemon yellow, camera button         |
+| `--golden-dark`    | `#b35c00` | Dark yellow for text (4.7:1)        |
+| `--olive`          | `#278539` | Lettuce green: text/success (4.7:1) |
+| `--espresso`       | `#33302b` | Same as foreground (legacy alias)   |
+| `--espresso-light` | `#33302b` | Same as foreground (legacy alias)   |
+| `--cream`          | `#fff6d9` | Same as background (legacy alias)   |
+| `--parchment`      | `#ffffff` | Same as surface (legacy alias)      |
+| `--success`        | `#278539` | Success                             |
+| `--error`          | `#e03131` | Error text                          |
+| `--error-bg`       | `#fff5f5` | Error background                    |
+| `--error-border`   | `#ffa8a8` | Error border                        |
+| `--sky`            | `#4dabf7` | 4th stripe colour (decoration)      |
+| `--grape`          | `#9775fa` | Reserved accent                     |
+
+Semantic comparison colours: left = `#278539`, right = `#d93a2b`.
+Focus ring: `#1971c2` (5.0:1). Primary CTA fill: `#d93a2b` — see contrast rules below.
+Canvas corner/warp handles: fill `#ffc91f`, active `#f08c00`, dark `#33302b` ring —
+handle sizes and hit areas are interaction, not design; do not change them.
+
+## 4. Typography
+
+Rounded Japanese-first stack:
+`'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'M PLUS Rounded 1c',`
+then the legacy Hiragino/system fallbacks. No webfont imports.
+
+Page title is `text-3xl font-black`; primary button labels `text-base`+;
+secondary text never below `text-xs` and only for footnotes/counters.
+
+## 5. Components
+
+- **Cards (`.menu-card`)**: white, `3px solid var(--border)`, radius 28px,
+  shadow `0 6px 0 rgba(240,140,0,0.18)`. (Class name kept from the old theme.)
+- **`.btn-action`**: solid tomato, pill radius, `0 5px 0 #d93a2b` shadow,
+  white `font-weight: 800` text. Active: shadow `0 1px`, `translateY(4px)`.
+- **`.btn-ghost`**: white, 3px lemon border, `0 4px 0 rgba(240,140,0,0.35)`.
+  Active: `translateY(3px)`.
+- **`.btn-shutter`** (camera): solid lemon, radius 32px,
+  `0 7px 0 #e8a90c`, gentle `bounce-soft` idle animation. Active:
+  `translateY(5px)`.
+- **Step badges**: solid circles — active tomato, done lettuce, idle sand.
+- **Modals**: white panel, 3px lemon border, radius 28px, chunky shadow;
+  overlay `rgba(51,48,43,0.45)`. Positioning/sizing classes are interaction
+  (see the #39 notes in git history) — do not alter them.
+- **Toasts**: flat white / pale-red, 3px border, radius 20px.
+  tomato → lemon → lettuce → sky, 8px tall, pill radius.
+- **Header**: SVG salad-bowl mascot (wiggle animation), big title,
+  3 step chips (tomato / dark-yellow / lettuce). No banner image.
+
+## 6. Motion
+
+- Buttons: 0.08s transform/shadow (press feel).
+- `pop-in` 0.3s for panels/toasts; `bounce-soft` 1.6s for the camera button;
+  `wiggle` 2.4s for the mascot.
+- `prefers-reduced-motion`: animations off, spinner slowed (see globals.css).
+
+## 7. Focus
+
+Focus ring is sky blue: `4px solid var(--sky)`, offset 3px, on
+`.btn-action` / `.btn-ghost` / `.btn-shutter`.
+
+## Professional checks applied (2026-11-27 research pass)
+
+Rules grounded in WCAG 2.2, Google's "Designing apps for children & families",
+Apple HIG accessibility, and NN/g research on children — applied as an audit:
+
+- **Contrast (WCAG AA): text must reach 4.5:1** (3:1 only for large/bold text).
+  White on the bright salad colours failed: tomato `#ff5d47` = 3.04:1,
+  lettuce `#37b24d` = 2.75:1, orange `#f08c00` = 2.48:1. Any surface that
+  carries white text therefore uses the deep shades: CTA `#d93a2b` (4.57:1),
+  green `#278539` (4.67:1); yellow surfaces always take dark text
+  (`#33302b` on `#ffc91f` = 8.5:1). Bright shades remain decoration-only.
+  Never put white text on yellow.
+- **No near-black screens:** modal scrims stay translucent; the corners
+  canvas washes the unselected area in light cream `rgba(255,246,217,0.55)`
+  instead of black, and the update overlay is a light screen.
+- **Labels never wrap inside buttons/chips:** button classes use
+  `white-space: nowrap`; the step indicator was compacted (32px badges,
+  13px nowrap labels) so さつえい／かどあわせ／くらべる stay on one line.
+- **Targets (tiered):** primary/secondary action buttons are ≥48px tall
+  (`.btn-action`/`.btn-ghost` carry `min-height: 48px`); modal close/delete
+  circles are 44px; compact adult-facing toggles (language, sensitivity)
+  are smaller by design. The big shutter button is the largest element on
+  the home screen (children need larger targets than adults — NN/g
+  suggests up to ~2cm for young children).
+- **Meaning is never colour-only:** steps pair colour with numbers/checks,
+  left/right panels pair colour with text labels.
+
+## Grounded header/footer + generated title (2026-11-27, owner feedback)
+
+- Header and footer are **grounded bands**, not floating islands: the header
+  touches the top and both edges (wide picture-book salad art,
+  `public/static/header-art.webp`, spanning the full width), and the footer
+  touches the bottom and both edges. Only the working column floats.
+- The title is **real text** set in the rounded font stack, pulled up into
+  the header art's pale empty centre. A generated logo image was tried and
+  rejected by the owner: generated lettering deforms kanji and reads as
+  AI-made. No bowl mascot (the header art carries the salad world), no
+  hand-drawn SVG mascot, no SVG icon inventions; small marks use the
+  original text glyphs (✕ etc.).
+- **Same purpose = same style, literally one class:** primary = `.btn-action`,
+  secondary = `.btn-ghost`, camera = `.btn-shutter`, small panel utilities
+  (back / undo) = `.btn-pill`, modal close/delete = the shared 40px circle.
+  Do not hand-roll a new button style for an existing purpose.

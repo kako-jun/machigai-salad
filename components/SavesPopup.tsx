@@ -77,18 +77,18 @@ export default function SavesPopup({ open, onClose, onLoad, onDelete }: SavesPop
   return (
     <div
       className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-      style={{ background: 'rgba(60,36,21,0.4)' }}
+      style={{ background: 'rgba(51,48,43,0.45)' }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={t('savesTitle')}
     >
       <div
-        className="my-auto max-h-[70vh] w-full max-w-sm overflow-hidden rounded-2xl"
+        className="my-auto max-h-[70vh] w-full max-w-sm overflow-hidden rounded-[28px]"
         style={{
-          background: 'var(--parchment)',
-          border: '1px solid var(--border)',
-          boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+          background: 'var(--surface)',
+          border: '3px solid var(--border)',
+          boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -97,13 +97,13 @@ export default function SavesPopup({ open, onClose, onLoad, onDelete }: SavesPop
           className="flex items-center justify-between px-4 py-3"
           style={{ borderBottom: '1px solid var(--border-light)' }}
         >
-          <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+          <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
             {t('savesTitle')}
           </span>
           <button
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-sm"
-            style={{ color: 'var(--muted)', background: 'var(--border-light)' }}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-sm"
+            style={{ color: 'var(--foreground)', background: 'var(--surface-hover)' }}
           >
             ✕
           </button>
@@ -151,8 +151,8 @@ export default function SavesPopup({ open, onClose, onLoad, onDelete }: SavesPop
                 {/* Delete */}
                 <button
                   onClick={(e) => handleDelete(e, entry.id)}
-                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-xs"
-                  style={{ color: 'var(--muted)', background: 'var(--border-light)' }}
+                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-xs"
+                  style={{ color: 'var(--foreground)', background: 'var(--surface-hover)' }}
                   aria-label={t('deleteBtn')}
                 >
                   <svg

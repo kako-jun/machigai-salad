@@ -478,8 +478,8 @@ export default function ImageComparison({
   // --- Derived state ---
   const isAnyHandleDragging = draggingCorner !== null || draggingCenter
   const showingRight = isHolding && !isDragging
-  const leftColor = '#6B7F3E'
-  const rightColor = '#B05228'
+  const leftColor = '#278539'
+  const rightColor = '#D93A2B'
   const activeColor = showingRight ? rightColor : leftColor
 
   // Handle positions (relative to panel, computed from imgRect)
@@ -509,22 +509,21 @@ export default function ImageComparison({
     <div className="animate-fade-in space-y-3">
       {/* Instruction strip with side indicator */}
       <div
-        className="flex items-center justify-between rounded-xl px-4 py-2"
+        className="flex items-center justify-between rounded-2xl px-4 py-2"
         style={{
-          background: `linear-gradient(90deg, ${activeColor}18, ${activeColor}08)`,
-          border: `1px solid ${activeColor}50`,
-          transition: 'all 0.2s ease',
+          background: activeColor,
+          transition: 'background 0.2s ease',
         }}
       >
         <span
-          className="shrink-0 whitespace-nowrap rounded-full px-3 py-0.5 text-xs font-bold text-white"
-          style={{ background: activeColor }}
+          className="shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-0.5 text-xs font-black"
+          style={{ color: activeColor }}
         >
           {showingRight ? t('right') : t('left')}
         </span>
         <p
-          className="whitespace-pre-line text-right text-xs font-medium leading-snug"
-          style={{ color: activeColor, minHeight: '2.75em' }}
+          className="whitespace-pre-line text-right text-xs font-bold leading-snug text-white"
+          style={{ minHeight: '2.75em' }}
         >
           {isDragging
             ? t('dragging')
@@ -544,11 +543,7 @@ export default function ImageComparison({
         }}
       >
         {onBackToAdjust ? (
-          <button
-            onClick={onBackToAdjust}
-            className="flex-shrink-0 rounded-lg px-3 py-2 text-xs"
-            style={{ color: 'var(--muted)', border: '1px solid var(--border-light)' }}
-          >
+          <button onClick={onBackToAdjust} className="btn-pill flex-shrink-0 px-3 py-2 text-xs">
             {t('backToAdjust')}
           </button>
         ) : (
@@ -557,12 +552,7 @@ export default function ImageComparison({
         <button
           onClick={handleUndo}
           disabled={undoCount === 0}
-          className="flex flex-shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-xs"
-          style={{
-            color: 'var(--muted)',
-            border: '1px solid var(--border-light)',
-            opacity: undoCount === 0 ? 0.35 : 1,
-          }}
+          className="btn-pill flex flex-shrink-0 items-center gap-1 px-3 py-2 text-xs"
         >
           <UndoIcon size={12} />
           {t('undo')}
@@ -574,10 +564,10 @@ export default function ImageComparison({
         ref={panelRef}
         className="relative mx-auto flex touch-none select-none items-center justify-center overflow-hidden"
         style={{
-          borderRadius: 14,
-          border: `2px solid ${activeColor}40`,
-          boxShadow: `0 4px 16px rgba(60,36,21,0.12)`,
-          background: 'var(--parchment)',
+          borderRadius: 24,
+          border: `3px solid ${activeColor}`,
+          boxShadow: `0 6px 0 rgba(51,48,43,0.12)`,
+          background: 'var(--surface)',
           transition: 'border-color 0.2s ease',
           minHeight: 'min(280px, calc(100dvh - var(--panel-margin)))',
           maxHeight: 'calc(100dvh - var(--panel-margin))',
@@ -627,7 +617,7 @@ export default function ImageComparison({
                     width: 36,
                     height: 36,
                     borderRadius: '50%',
-                    border: '2.5px solid rgba(245, 197, 24, 0.4)',
+                    border: '2.5px solid rgba(255, 201, 31, 0.45)',
                   }}
                 />
               )}
@@ -640,9 +630,9 @@ export default function ImageComparison({
                   width: draggingCorner === i ? 20 : 16,
                   height: draggingCorner === i ? 20 : 16,
                   borderRadius: '50%',
-                  background: draggingCorner === i ? '#D4A010' : '#F5C518',
-                  border: '2.5px solid #ffffff',
-                  boxShadow: '0 2px 6px rgba(60,36,21,0.25)',
+                  background: draggingCorner === i ? '#F08C00' : '#FFC91F',
+                  border: '2.5px solid #33302B',
+                  boxShadow: '0 2px 6px rgba(51,48,43,0.25)',
                   transition: 'width 0.1s, height 0.1s',
                 }}
               />
@@ -676,7 +666,7 @@ export default function ImageComparison({
                     width: 36,
                     height: 36,
                     borderRadius: '50%',
-                    border: '2.5px solid rgba(245, 197, 24, 0.4)',
+                    border: '2.5px solid rgba(255, 201, 31, 0.45)',
                   }}
                 />
               )}
@@ -689,9 +679,9 @@ export default function ImageComparison({
                   width: draggingCenter ? 20 : 16,
                   height: draggingCenter ? 20 : 16,
                   borderRadius: '50%',
-                  background: draggingCenter ? '#D4A010' : '#F5C518',
-                  border: '2.5px solid #ffffff',
-                  boxShadow: '0 2px 6px rgba(60,36,21,0.25)',
+                  background: draggingCenter ? '#F08C00' : '#FFC91F',
+                  border: '2.5px solid #33302B',
+                  boxShadow: '0 2px 6px rgba(51,48,43,0.25)',
                   transition: 'width 0.1s, height 0.1s',
                 }}
               />

@@ -244,27 +244,17 @@ export default function ImageUpload({
         disabled={!cvLoaded}
       />
 
-      {/* Outer placemat panel */}
-      <div
-        className="flex w-full flex-col items-center gap-5 rounded-2xl px-5 py-4"
-        style={{
-          background: 'linear-gradient(160deg, #FFFDF4 0%, #FFF8E7 50%, #FDF3D8 100%)',
-          border: '2px solid var(--border)',
-          boxShadow:
-            '0 1px 0 rgba(255,255,255,0.9) inset, 0 -1px 0 rgba(180,130,60,0.2) inset, 0 4px 16px rgba(60,36,21,0.1), 0 1px 3px rgba(60,36,21,0.07)',
-        }}
-      >
-        <div className="menu-stripe-olive mb-3 self-stretch" />
-
+      {/* Main panel — plain white sticker card, no gradients */}
+      <div className="menu-card flex w-full flex-col items-center gap-5 px-5 py-6">
         {loadState === 'error' ? (
           /* Error state with retry */
           <div className="flex flex-col items-center gap-4 px-4 py-4">
             <div
               className="flex h-14 w-14 items-center justify-center rounded-full"
               style={{
-                background: 'linear-gradient(145deg, var(--error-bg), var(--error-bg-dark))',
-                border: '2px solid var(--error-border)',
-                boxShadow: '0 2px 8px rgba(60,36,21,0.12)',
+                background: 'var(--error-bg)',
+                border: '3px solid var(--error-border)',
+                boxShadow: 'none',
               }}
             >
               <svg
@@ -303,10 +293,10 @@ export default function ImageUpload({
             {/* LINE in-app browser warning */}
             {lineEnv !== null && (
               <div
-                className="flex flex-col items-center gap-2 rounded-xl px-4 py-3 text-center"
+                className="flex flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center"
                 style={{
-                  background: 'rgba(245,197,24,0.15)',
-                  border: '1px solid rgba(212,160,16,0.4)',
+                  background: 'rgba(255,201,31,0.18)',
+                  border: '2px solid rgba(240,140,0,0.4)',
                 }}
               >
                 <p className="text-sm" style={{ color: 'var(--espresso)' }}>
@@ -322,7 +312,7 @@ export default function ImageUpload({
             <button
               onClick={handleCameraClick}
               disabled={!cvLoaded}
-              className="btn-shutter flex flex-col items-center gap-4 px-10 py-8"
+              className="btn-shutter animate-bounce-soft flex w-full flex-col items-center gap-3 px-10 py-8"
             >
               {cvLoaded ? (
                 <CameraIcon />
@@ -330,83 +320,74 @@ export default function ImageUpload({
                 <div
                   className="animate-spin-smooth h-12 w-12 rounded-full"
                   style={{
-                    border: '3px solid rgba(60,36,21,0.15)',
+                    border: '3px solid rgba(51,48,43,0.12)',
                     borderTopColor: 'var(--accent)',
                     borderRightColor: 'var(--golden)',
                   }}
                 />
               )}
 
-              <span
-                className="text-base font-bold tracking-wide"
-                style={{ color: 'var(--espresso)' }}
-              >
+              <span className="text-2xl font-black" style={{ color: 'var(--foreground)' }}>
                 {cvLoaded ? t('takePhoto') : t('preparing')}
               </span>
             </button>
 
-            {/* Gallery + Saves group — visually equidistant from camera */}
+            {/* Gallery + Saves — same chunky-button family as the camera,
+                not tiny muted text links a kid would never find */}
             <div className="flex flex-col items-center gap-3">
               <button
                 onClick={handleGalleryClick}
                 disabled={!cvLoaded}
-                className="flex items-center gap-1.5 py-2 transition-opacity hover:opacity-70"
-                style={{ color: 'var(--muted)' }}
+                className="btn-ghost flex items-center gap-2 px-6 py-3"
               >
                 <GalleryIcon />
-                <span className="text-sm">{t('pickFromAlbum')}</span>
+                <span className="text-base">{t('pickFromAlbum')}</span>
               </button>
 
               {saveCount != null && saveCount > 0 && onOpenSaves && (
                 <button
                   onClick={onOpenSaves}
-                  className="flex items-center gap-1.5 py-2 transition-opacity hover:opacity-70"
-                  style={{ color: 'var(--muted)' }}
+                  className="btn-ghost flex items-center gap-2 px-6 py-3"
                 >
                   <SaveIcon />
-                  <span className="text-sm">
+                  <span className="text-base">
                     {t('savedList')} ({saveCount})
                   </span>
                 </button>
               )}
             </div>
 
-            {/* Instruction text styled like menu footnote */}
+            {/* Instruction — big, on a lemon plate */}
             <div
-              className="rounded-xl px-4 py-2.5 text-center"
-              style={{
-                background: 'rgba(245,197,24,0.12)',
-                border: '1px solid rgba(212,160,16,0.3)',
-              }}
+              className="w-full rounded-3xl px-4 py-3 text-center"
+              style={{ background: 'var(--surface-hover)' }}
             >
               <p
-                className="whitespace-pre-line text-sm leading-relaxed"
-                style={{ color: 'var(--muted)' }}
+                className="whitespace-pre-line text-base font-bold leading-relaxed"
+                style={{ color: 'var(--foreground)' }}
               >
                 {t('shootStraight')}
               </p>
             </div>
           </>
         )}
-
-        <div className="menu-stripe-olive mt-3 self-stretch" />
       </div>
 
       {/* Pick second image prompt */}
       {firstImageData && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={() => setFirstImageData(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-xs overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-xs overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -414,7 +395,7 @@ export default function ImageUpload({
               className="px-4 py-3 text-center"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('pickSecondImage')}
               </span>
             </div>
@@ -441,17 +422,17 @@ export default function ImageUpload({
       {iosHelpOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={() => setIosHelpOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-xs overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-xs overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -459,7 +440,7 @@ export default function ImageUpload({
               className="px-4 py-3 text-center"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('iosLineModalTitle')}
               </span>
             </div>
@@ -499,17 +480,17 @@ export default function ImageUpload({
       {albumPopupOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={() => setAlbumPopupOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-xs overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-xs overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -517,7 +498,7 @@ export default function ImageUpload({
               className="px-4 py-3 text-center"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('albumModeTitle')}
               </span>
             </div>
@@ -610,23 +591,16 @@ function TwoImageIcon() {
 function CameraIcon() {
   return (
     <div
-      className="flex items-center justify-center rounded-full"
-      style={{
-        width: 64,
-        height: 64,
-        background:
-          'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.5) 0%, transparent 60%), linear-gradient(145deg, #FFF8E7, #D4A810)',
-        border: '2px solid #8B6B20',
-        boxShadow: '0 1px 0 rgba(255,255,255,0.5) inset, 0 2px 8px rgba(60,36,21,0.2)',
-      }}
+      className="flex items-center justify-center rounded-full bg-white"
+      style={{ width: 76, height: 76 }}
     >
       <svg
-        width="32"
-        height="32"
+        width="40"
+        height="40"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="var(--espresso)"
-        strokeWidth="1.8"
+        stroke="var(--accent)"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
         style={{ opacity: 0.85 }}

@@ -80,14 +80,11 @@ export default function ToastContainer() {
           className="animate-fade-in"
           style={{
             pointerEvents: 'auto',
-            background:
-              toast.type === 'error'
-                ? 'linear-gradient(145deg, var(--error-bg), var(--error-bg-dark))'
-                : 'linear-gradient(145deg, var(--surface), var(--cream))',
-            border: `1px solid ${toast.type === 'error' ? 'var(--error-border)' : 'var(--border)'}`,
-            borderRadius: 12,
+            background: toast.type === 'error' ? 'var(--error-bg)' : 'var(--surface)',
+            border: `3px solid ${toast.type === 'error' ? 'var(--error-border)' : 'var(--border)'}`,
+            borderRadius: 20,
             padding: '12px 16px',
-            boxShadow: '0 4px 16px rgba(60,36,21,0.15), 0 1px 3px rgba(60,36,21,0.1)',
+            boxShadow: '0 5px 0 rgba(240,140,0,0.2)',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -137,7 +134,7 @@ export default function ToastContainer() {
           <p
             style={{
               margin: 0,
-              fontSize: 13,
+              fontSize: 14,
               lineHeight: 1.5,
               color: toast.type === 'error' ? 'var(--error)' : 'var(--espresso)',
               flex: 1,

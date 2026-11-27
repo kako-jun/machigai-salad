@@ -14,7 +14,7 @@ export default function LangToggle() {
   const linkStyle = (active: boolean) => ({
     fontWeight: active ? 700 : 400,
     color: active ? 'var(--olive)' : 'var(--muted)',
-    background: active ? 'rgba(107,127,62,0.15)' : 'transparent',
+    background: active ? 'rgba(39,133,57,0.16)' : 'transparent',
   })
 
   return (
@@ -22,7 +22,7 @@ export default function LangToggle() {
       <a
         href={`${base}/`}
         onClick={() => saveLang('ja')}
-        className="rounded px-2 py-2"
+        className="rounded-full px-2 py-2"
         style={linkStyle(lang === 'ja')}
         aria-label="日本語"
       >
@@ -34,7 +34,7 @@ export default function LangToggle() {
       <a
         href={`${base}/en`}
         onClick={() => saveLang('en')}
-        className="rounded px-2 py-2"
+        className="rounded-full px-2 py-2"
         style={linkStyle(lang === 'en')}
         aria-label="English"
       >

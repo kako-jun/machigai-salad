@@ -870,7 +870,9 @@ export default function ImageProcessor() {
               onClick={handleSave}
               disabled={saving}
               className="btn-ghost flex items-center gap-1.5 px-5 py-3 text-sm"
-              style={saveSuccess ? { color: '#2d8a4e', borderColor: '#2d8a4e' } : undefined}
+              style={
+                saveSuccess ? { color: 'var(--olive)', borderColor: 'var(--olive)' } : undefined
+              }
             >
               {saving ? (
                 // Spinner: use --muted (var(--muted)=#7a5c2e) per DESIGN.md secondary text role.
@@ -896,7 +898,7 @@ export default function ImageProcessor() {
                   height={16}
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#2d8a4e"
+                  stroke="var(--olive)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -955,17 +957,17 @@ export default function ImageProcessor() {
       {animSelectOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={() => setAnimSelectOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-sm overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-sm overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -973,13 +975,13 @@ export default function ImageProcessor() {
               className="flex items-center justify-between px-4 py-3"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('animSelectTitle')}
               </span>
               <button
                 onClick={() => setAnimSelectOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-sm"
-                style={{ color: 'var(--muted)', background: 'var(--border-light)' }}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-sm"
+                style={{ color: 'var(--foreground)', background: 'var(--surface-hover)' }}
               >
                 ✕
               </button>
@@ -991,7 +993,9 @@ export default function ImageProcessor() {
                 className="btn-action flex flex-col items-center gap-1 px-5 py-3 text-sm"
               >
                 <span className="font-bold">{t('animSelectToggle')}</span>
-                <span className="text-[11px] opacity-80">{t('animSelectToggleDesc')}</span>
+                <span className="whitespace-normal text-[11px] font-medium">
+                  {t('animSelectToggleDesc')}
+                </span>
               </button>
               {crossfadeSupported && (
                 <button
@@ -999,7 +1003,9 @@ export default function ImageProcessor() {
                   className="btn-ghost flex flex-col items-center gap-1 px-5 py-3 text-sm"
                 >
                   <span className="font-bold">{t('animSelectCrossfade')}</span>
-                  <span className="text-[11px] opacity-60">{t('animSelectCrossfadeDesc')}</span>
+                  <span className="whitespace-normal text-[11px] font-medium">
+                    {t('animSelectCrossfadeDesc')}
+                  </span>
                 </button>
               )}
               <button
@@ -1017,17 +1023,17 @@ export default function ImageProcessor() {
       {gifPreview && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={handleGifClose}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-sm overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-sm overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1035,13 +1041,13 @@ export default function ImageProcessor() {
               className="flex items-center justify-between px-4 py-3"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('shareResultTitle')}
               </span>
               <button
                 onClick={handleGifClose}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-sm"
-                style={{ color: 'var(--muted)', background: 'var(--border-light)' }}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-sm"
+                style={{ color: 'var(--foreground)', background: 'var(--surface-hover)' }}
               >
                 ✕
               </button>
@@ -1069,7 +1075,9 @@ export default function ImageProcessor() {
                 </span>
                 <span className="flex flex-col items-center">
                   <span>{apngGenerating ? '...' : t('gifPreviewDownload')}</span>
-                  <span className="text-[10px] opacity-60">{t('pngFormatHint')}</span>
+                  <span className="whitespace-normal text-[11px] font-medium">
+                    {t('pngFormatHint')}
+                  </span>
                 </span>
               </button>
               <button
@@ -1081,7 +1089,9 @@ export default function ImageProcessor() {
                 </span>
                 <span className="flex flex-col items-center">
                   <span>{t('gifPreviewShare')}</span>
-                  <span className="text-[10px] opacity-60">{t('gifFormatHint')}</span>
+                  <span className="whitespace-normal text-[11px] font-medium">
+                    {t('gifFormatHint')}
+                  </span>
                 </span>
               </button>
             </div>
@@ -1093,17 +1103,17 @@ export default function ImageProcessor() {
       {crossfadePreview && (
         <div
           className="fixed inset-0 z-50 flex justify-center overflow-y-auto p-4"
-          style={{ background: 'rgba(60,36,21,0.4)' }}
+          style={{ background: 'rgba(51,48,43,0.45)' }}
           onClick={handleCrossfadeClose}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="my-auto w-full max-w-sm overflow-hidden rounded-2xl"
+            className="my-auto w-full max-w-sm overflow-hidden rounded-[28px]"
             style={{
-              background: 'var(--parchment)',
-              border: '1px solid var(--border)',
-              boxShadow: '0 8px 32px rgba(60,36,21,0.2)',
+              background: 'var(--surface)',
+              border: '3px solid var(--border)',
+              boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1111,13 +1121,13 @@ export default function ImageProcessor() {
               className="flex items-center justify-between px-4 py-3"
               style={{ borderBottom: '1px solid var(--border-light)' }}
             >
-              <span className="text-sm font-bold" style={{ color: 'var(--espresso)' }}>
+              <span className="text-base font-black" style={{ color: 'var(--espresso)' }}>
                 {t('crossfadeVideoTitle')}
               </span>
               <button
                 onClick={handleCrossfadeClose}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-sm"
-                style={{ color: 'var(--muted)', background: 'var(--border-light)' }}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-sm"
+                style={{ color: 'var(--foreground)', background: 'var(--surface-hover)' }}
               >
                 ✕
               </button>
@@ -1150,7 +1160,9 @@ export default function ImageProcessor() {
                 </span>
                 <span className="flex flex-col items-center">
                   <span>{t('crossfadeVideoDownload')}</span>
-                  <span className="text-[10px] opacity-60">{t('videoFormatHint')}</span>
+                  <span className="whitespace-normal text-[11px] font-medium">
+                    {t('videoFormatHint')}
+                  </span>
                 </span>
               </button>
               <button
@@ -1162,7 +1174,9 @@ export default function ImageProcessor() {
                 </span>
                 <span className="flex flex-col items-center">
                   <span>{t('crossfadeVideoShare')}</span>
-                  <span className="text-[10px] opacity-60">{t('videoFormatHint')}</span>
+                  <span className="whitespace-normal text-[11px] font-medium">
+                    {t('videoFormatHint')}
+                  </span>
                 </span>
               </button>
             </div>
@@ -1175,23 +1189,16 @@ export default function ImageProcessor() {
 
 function StepIndicator({ current, labels }: { current: number; labels: string[] }) {
   return (
-    <div
-      className="flex items-center justify-center gap-1 rounded-2xl px-4 py-3"
-      style={{
-        background: 'linear-gradient(145deg, #FFF8E7, #FDF3D8)',
-        border: '1px solid var(--border)',
-        boxShadow: '0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 6px rgba(60,36,21,0.06)',
-      }}
-    >
+    <div className="menu-card flex items-center justify-center gap-1 px-4 py-3">
       {labels.map((label, i) => {
         const step = i + 1
         const isActive = step === current
         const isDone = step < current
         return (
-          <div key={step} className="flex items-center gap-1">
-            <div className="flex items-center gap-1.5">
+          <div key={step} className="flex items-center gap-0.5">
+            <div className="flex items-center gap-1">
               <div
-                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold transition-all ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black transition-all max-[360px]:h-7 max-[360px]:w-7 ${
                   isDone
                     ? 'step-badge-done text-white'
                     : isActive
@@ -1217,7 +1224,7 @@ function StepIndicator({ current, labels }: { current: number; labels: string[] 
                 )}
               </div>
               <span
-                className={`text-xs font-medium ${isActive ? 'font-bold' : ''}`}
+                className={`whitespace-nowrap text-[13px] font-bold max-[360px]:text-[11px] ${isActive ? 'font-black' : ''}`}
                 style={{ color: isActive ? 'var(--espresso)' : 'var(--muted)' }}
               >
                 {label}
@@ -1225,12 +1232,9 @@ function StepIndicator({ current, labels }: { current: number; labels: string[] 
             </div>
             {step < labels.length && (
               <div
-                className="mx-1 h-px w-5"
+                className="mx-0.5 h-px w-3 max-[360px]:w-2"
                 style={{
-                  background:
-                    step < current
-                      ? 'linear-gradient(90deg, var(--olive), var(--golden-dark))'
-                      : 'var(--border-light)',
+                  background: step < current ? 'var(--olive)' : 'var(--border-light)',
                 }}
               />
             )}
@@ -1251,7 +1255,7 @@ function LoadingIndicator({ message }: { message: string }) {
           border: '3px solid var(--parchment)',
           borderTopColor: 'var(--accent)',
           borderRightColor: 'var(--golden)',
-          boxShadow: '0 2px 8px rgba(60,36,21,0.15)',
+          boxShadow: '0 2px 8px rgba(51,48,43,0.15)',
         }}
       />
       <p className="text-sm font-medium" style={{ color: 'var(--muted)' }}>

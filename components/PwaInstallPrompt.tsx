@@ -58,11 +58,11 @@ export default function PwaInstallPrompt() {
 
   return (
     <div
-      className="animate-fade-in fixed bottom-4 left-4 right-4 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-2xl px-5 py-3"
+      className="animate-fade-in fixed bottom-4 left-4 right-4 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-[24px] px-5 py-3"
       style={{
-        background: 'linear-gradient(145deg, #fffdf4, #fff8e7)',
-        border: '1.5px solid var(--border)',
-        boxShadow: '0 4px 20px rgba(60,36,21,0.18), 0 1px 3px rgba(60,36,21,0.1)',
+        background: '#FFFFFF',
+        border: '3px solid var(--border)',
+        boxShadow: '0 6px 0 rgba(240,140,0,0.2)',
       }}
     >
       <span className="flex-1 text-sm" style={{ color: 'var(--espresso)' }}>

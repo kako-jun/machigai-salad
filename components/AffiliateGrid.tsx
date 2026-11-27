@@ -30,8 +30,9 @@ export default function AffiliateGrid() {
               <div
                 className="relative mx-auto aspect-square w-full overflow-hidden rounded-full transition-transform duration-200 ease-out group-hover:scale-105"
                 style={{
-                  background: 'var(--background)',
-                  boxShadow: 'inset 0 0 14px rgba(0,0,0,0.3), 0 0 10px rgba(0,0,0,0.12)',
+                  background: 'var(--surface-hover)',
+                  border: '3px solid var(--border-light)',
+                  boxShadow: '0 4px 0 rgba(240,140,0,0.2)',
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,7 +53,7 @@ export default function AffiliateGrid() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100"
                   style={{
-                    boxShadow: '0 0 18px rgba(180,140,60,0.2), inset 0 0 8px rgba(180,140,60,0.08)',
+                    boxShadow: '0 0 0 3px var(--golden)',
                   }}
                 />
               </div>

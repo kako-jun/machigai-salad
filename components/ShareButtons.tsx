@@ -56,17 +56,18 @@ export default function ShareButtons() {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 10,
-    border: '1px solid var(--border-light)',
-    background: 'var(--parchment)',
-    color: 'var(--espresso-light)',
+    borderRadius: 16,
+    border: '3px solid var(--border)',
+    background: 'var(--surface)',
+    boxShadow: '0 3px 0 rgba(240,140,0,0.3)',
+    color: 'var(--foreground)',
     cursor: 'pointer',
     transition: 'opacity 0.15s',
   }
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="text-xs" style={{ color: 'var(--muted)' }}>
+      <span className="text-sm font-bold" style={{ color: 'var(--foreground)' }}>
         {t('shareApp')}
       </span>
       <div className="flex items-center gap-2">

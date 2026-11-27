@@ -43,7 +43,7 @@ function showUpdateOverlay(message: string) {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(60, 36, 21, 0.8);
+    background: #fff6d9;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,12 +52,12 @@ function showUpdateOverlay(message: string) {
 
   const messageEl = document.createElement('div')
   messageEl.style.cssText = `
-    color: #fff8e7;
+    color: #33302b;
     font-size: 0.9rem;
     text-align: center;
     padding: 1.5rem 2rem;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    background: #ffffff; border: 3px solid #ffd43b;
+    border-radius: 20px;
     backdrop-filter: blur(10px);
   `
   messageEl.textContent = message

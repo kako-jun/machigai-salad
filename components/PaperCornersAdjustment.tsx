@@ -69,8 +69,9 @@ function drawCanvas(
   ctx.clearRect(0, 0, cssW, cssH)
   ctx.drawImage(img, 0, 0, cssW, cssH)
 
-  // Semi-transparent overlay outside the selected region
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.4)'
+  // Light cream wash outside the selected region (a dark wash made the
+  // whole screen feel black; the selected area stays sharp either way)
+  ctx.fillStyle = 'rgba(255, 246, 217, 0.55)'
   ctx.fillRect(0, 0, cssW, cssH)
 
   // Cut out the selected region
@@ -88,7 +89,7 @@ function drawCanvas(
   ctx.restore()
 
   // Draw border lines
-  ctx.strokeStyle = 'rgba(245, 197, 24, 0.85)'
+  ctx.strokeStyle = 'rgba(240, 140, 0, 0.9)'
   ctx.lineWidth = 2.5
   traceCornerPath(ctx, corners, scale)
   ctx.stroke()
@@ -126,13 +127,13 @@ function drawCanvas(
     }
 
     // Handle dot
-    ctx.fillStyle = isActive ? '#D4A010' : '#F5C518'
+    ctx.fillStyle = isActive ? '#F08C00' : '#FFC91F'
     ctx.beginPath()
     ctx.arc(x, y, isActive ? 10 : 8, 0, 2 * Math.PI)
     ctx.fill()
 
-    // White border
-    ctx.strokeStyle = '#ffffff'
+    // Dark outline so the dot stays visible on light photos
+    ctx.strokeStyle = '#33302B'
     ctx.lineWidth = 2.5
     ctx.beginPath()
     ctx.arc(x, y, isActive ? 10 : 8, 0, 2 * Math.PI)
@@ -181,7 +182,7 @@ function drawCanvas(
     ctx.shadowOffsetY = 2
     ctx.beginPath()
     ctx.arc(loupeX, loupeY, LOUPE_RADIUS, 0, 2 * Math.PI)
-    ctx.fillStyle = '#FFF8E7'
+    ctx.fillStyle = '#FFF6D9'
     ctx.fill()
     ctx.restore()
 
@@ -207,7 +208,7 @@ function drawCanvas(
     ctx.restore()
 
     // Loupe border ring
-    ctx.strokeStyle = 'rgba(245, 197, 24, 0.85)'
+    ctx.strokeStyle = 'rgba(240, 140, 0, 0.9)'
     ctx.lineWidth = 3
     ctx.beginPath()
     ctx.arc(loupeX, loupeY, LOUPE_RADIUS, 0, 2 * Math.PI)
@@ -511,18 +512,18 @@ export default function PaperCornersAdjustment({
     <div className="animate-fade-in space-y-4">
       {/* Instruction tip styled like a menu note */}
       <div
-        className="flex items-center justify-between rounded-xl px-4 py-2.5"
+        className="flex items-center justify-between rounded-2xl px-4 py-2.5"
         style={{
-          background: 'rgba(245,197,24,0.1)',
-          border: '1px solid rgba(212,160,16,0.3)',
+          background: 'var(--surface-hover)',
+          border: '2px solid var(--border-light)',
         }}
       >
-        <p className="whitespace-pre-line text-sm font-medium" style={{ color: 'var(--muted)' }}>
+        <p className="whitespace-pre-line text-sm font-bold" style={{ color: 'var(--foreground)' }}>
           {t('cornersInstruction')}
         </p>
         {onRedetect && (
           <div className="ml-2 flex flex-shrink-0 flex-col items-end gap-1">
-            <div className="flex items-center gap-1 rounded-lg border border-[var(--border-light)] bg-white/35 p-1">
+            <div className="flex items-center gap-1 rounded-full border-2 border-[var(--border-light)] bg-white p-1">
               {(['strict', 'normal', 'loose'] as const).map((sensitivity) => {
                 const active = currentSensitivity === sensitivity
                 return (
@@ -533,9 +534,9 @@ export default function PaperCornersAdjustment({
                     aria-pressed={active}
                     className="relative min-w-[3.8rem] rounded-md px-2 py-1 text-center text-xs leading-tight transition"
                     style={{
-                      color: active ? '#3b2a11' : 'var(--muted)',
-                      background: active ? 'rgba(245,197,24,0.35)' : 'transparent',
-                      border: active ? '1px solid rgba(212,160,16,0.55)' : '1px solid transparent',
+                      color: active ? 'var(--foreground)' : 'var(--muted)',
+                      background: active ? 'var(--golden)' : 'transparent',
+                      border: active ? '1px solid var(--golden-dark)' : '1px solid transparent',
                       opacity: detecting ? 0.65 : 1,
                     }}
                   >
@@ -552,11 +553,9 @@ export default function PaperCornersAdjustment({
         <div
           className="rounded-xl px-4 py-2 text-xs leading-relaxed"
           style={{
-            color: usingFallback ? '#8a4d16' : 'var(--muted)',
-            background: usingFallback ? 'rgba(255, 153, 0, 0.11)' : 'rgba(107,127,62,0.1)',
-            border: usingFallback
-              ? '1px solid rgba(255, 153, 0, 0.24)'
-              : '1px solid rgba(107,127,62,0.22)',
+            color: usingFallback ? 'var(--golden-dark)' : 'var(--olive)',
+            background: '#ffffff',
+            border: usingFallback ? '2px solid var(--golden-dark)' : '2px solid var(--olive)',
           }}
         >
           <div className="font-medium">
@@ -571,12 +570,7 @@ export default function PaperCornersAdjustment({
         <button
           onClick={handleUndo}
           disabled={undoCount === 0}
-          className="flex items-center gap-1 rounded-lg px-3 py-2 text-xs"
-          style={{
-            color: 'var(--muted)',
-            border: '1px solid var(--border-light)',
-            opacity: undoCount === 0 ? 0.35 : 1,
-          }}
+          className="btn-pill flex items-center gap-1 px-3 py-2 text-xs"
         >
           <UndoIcon size={12} />
           {t('undo')}
@@ -588,11 +582,10 @@ export default function PaperCornersAdjustment({
         <div
           className="inline-flex p-1"
           style={{
-            background: 'linear-gradient(145deg, #FFF8E7, #FDF3D8)',
-            border: '2px solid var(--border)',
-            borderRadius: 16,
-            boxShadow:
-              '0 1px 0 rgba(255,255,255,0.8) inset, 0 -1px 0 rgba(180,130,60,0.2) inset, 0 4px 16px rgba(60,36,21,0.12)',
+            background: '#FFFFFF',
+            border: '3px solid var(--border)',
+            borderRadius: 20,
+            boxShadow: '0 6px 0 rgba(240,140,0,0.18)',
           }}
         >
           <canvas
