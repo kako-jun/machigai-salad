@@ -155,8 +155,7 @@ export default function HomePage() {
               alt={t('qrAlt')}
               width={120}
               height={120}
-              className="rounded-2xl"
-              style={{ border: '3px solid var(--border-light)' }}
+              style={{ filter: 'brightness(1.15)' }}
             />
             <ShareButtons />
           </div>

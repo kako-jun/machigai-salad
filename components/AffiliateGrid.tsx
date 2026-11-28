@@ -32,7 +32,6 @@ export default function AffiliateGrid() {
                 style={{
                   background: 'var(--surface-hover)',
                   border: '3px solid var(--border-light)',
-                  boxShadow: '0 4px 0 rgba(240,140,0,0.2)',
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

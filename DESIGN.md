@@ -139,6 +139,8 @@ Apple HIG accessibility, and NN/g research on children — applied as an audit:
   touches the top and both edges (wide picture-book salad art,
   `public/static/header-art.webp`, spanning the full width), and the footer
   touches the bottom and both edges. Only the working column floats.
+- Footer product circles have no offset shadow. The QR image has no frame;
+  its pale background is brightened to match the white footer.
 - The title is **real text** set in the rounded font stack, pulled up into
   the header art's pale empty centre. A generated logo image was tried and
   rejected by the owner: generated lettering deforms kanji and reads as
