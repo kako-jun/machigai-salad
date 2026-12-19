@@ -30,8 +30,8 @@ const dict = {
   },
   copied: { ja: 'コピーしたよ', en: 'Copied!' },
   shareText: {
-    ja: '間違いさがし おたすけツール「小エビの間違いサラダ」 #間違いサラダ',
-    en: 'Machigai Salad — Your spot-the-difference helper! #MachigaiSalad',
+    ja: '間違いさがし おたすけツール「小エビの間違いサラダ」 #間違いサラダ #間違い探し',
+    en: 'Machigai Salad — Your spot-the-difference helper! #MachigaiSalad #SpotTheDifference',
   },
   authorSite: { ja: '作者のサイト', en: "Maker's site" },
 
