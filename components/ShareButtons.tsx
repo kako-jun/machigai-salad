@@ -3,6 +3,7 @@
 import { useCallback, useState, useEffect } from 'react'
 import { useI18n } from '@/lib/i18n'
 import { showToast } from './Toast'
+import { buildShareData } from '@/lib/share'
 
 const APP_URL = 'https://machigai-salad.llll-ll.com'
 
@@ -44,7 +45,7 @@ export default function ShareButtons() {
 
   const handleNativeShare = useCallback(async () => {
     try {
-      await navigator.share({ title: t('shareText'), url: APP_URL })
+      await navigator.share(buildShareData(t('shareText'), APP_URL))
     } catch {
       // User cancelled — no action needed
     }
