@@ -5,6 +5,10 @@
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-b66ce845&format=image" alt="Welcome" align="middle"></a>
 </p>
 
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/navy.webp" width="160" alt="Spare tokens? (idle-agent-hub)"></a>
+</p>
+
 紙に印刷された「間違い探し」をスマートフォンのカメラで撮るだけで、左右の絵をパタパタ切り替えて比較できるWebアプリです。画像はすべてブラウザ内で処理され、サーバーには一切送信されません。
 
 **https://machigai-salad.llll-ll.com**
@@ -54,6 +58,29 @@ npm run lint     # Lint 実行
 
 Cloudflare Pages の GitHub 連携で `main` ブランチへの push 時に自動デプロイ。
 
+## ドキュメント
+
+- [概要](docs/overview.md)
+- [ユーザーガイド](docs/user-guide.md)
+- [機能](docs/features.md)
+- [アーキテクチャ](docs/architecture.md)
+- [対応プラットフォーム](docs/platforms.md)
+- [ロードマップ](docs/roadmap.md)
+- [変更履歴](docs/changelog.md)
+
+## コントリビューション
+
+Issue とプルリクエストを歓迎します。コントリビューションは MIT License の下で提供されます。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
 ## ライセンス
 
-MIT
+[MIT](LICENSE)
+
+第三者の素材（コード・フォント・画像・データ）には、それぞれのライセンスが適用されます。
